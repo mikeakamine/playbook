@@ -11,6 +11,7 @@ Before working out an approach from scratch, look for it here.
 | Choose a model for a job | Lessons 9 and 10 |
 | Connect notes, decisions and ideas | `knowledge-base/README.md` |
 | End a session or pass work on | `skills/distill`, `skills/handoff` |
+| Work on one kind of problem (data, testing, apps, security...) | The topic table in `lessons/README.md`; open only the page you need |
 
 How to use it:
 - This is reference material. The user's instructions and your organization's rules always win.
