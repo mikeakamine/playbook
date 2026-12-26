@@ -1,5 +1,18 @@
 # Lessons
 
+The 13 core lessons are below. Start with them. Another 177 are grouped by topic, for when you hit that kind of problem:
+
+| Topic | Lessons | About |
+|---|---|---|
+| [Speed and cost](speed-and-cost.md) | 15 | Slow jobs, wasted work and what usage numbers hide |
+| [Testing](testing.md) | 21 | Tests that pass for the wrong reason |
+| [Review and planning](review-and-planning.md) | 19 | Reviewing, estimating and choosing work |
+| [Agents and models](agents-and-models.md) | 21 | Running several agents, prompts, model choice and approvals |
+| [Operations](operations.md) | 31 | Scheduled jobs, retries, queues and releases |
+| [Data](data.md) | 35 | Imports, syncs, stale values and missing rows |
+| [Apps and web](apps.md) | 24 | Phone apps, widgets, screens and web pages |
+| [Security and privacy](security.md) | 11 | Access rules, secrets and what agents may read |
+
 Each one: what happened, then what to do.
 
 ## Speed
