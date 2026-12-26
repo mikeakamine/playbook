@@ -3,7 +3,10 @@
 
 Checks every file git tracks or would add. Add your own words (names, employers, places, products), one per line, to
 the file named by PLAYBOOK_PRIVATE_WORDS, default ~/.config/playbook/private-words.txt. Keep that list out of the
-repo: the list itself is private. A missing list is an error, so the check cannot pass by accident."""
+repo: the list itself is private. A missing list is an error, so the check cannot pass by accident.
+
+--patterns-only skips the word list. It is for the automatic check on GitHub, which cannot see anyone's list. It is weaker:
+never use it in place of the full check before sharing."""
 import os, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -21,18 +24,23 @@ PATTERNS = {
 
 
 def main():
+    patterns_only = sys.argv[1:] == ["--patterns-only"]
+    if sys.argv[1:] and not patterns_only:
+        print("could not check: the only option is --patterns-only", file=sys.stderr)
+        return 2
     try:
-        words = [w.strip() for w in WORDS.read_text().splitlines() if w.strip() and not w.startswith("#")]
+        words = [] if patterns_only else [w.strip() for w in WORDS.read_text().splitlines() if w.strip() and not w.startswith("#")]
         out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
                              capture_output=True, check=True, text=True).stdout
     except (OSError, subprocess.CalledProcessError) as e:
         print(f"could not check: {e}", file=sys.stderr)
         return 2
-    if not words:
+    if not words and not patterns_only:
         print(f"could not check: {WORDS} is empty", file=sys.stderr)
         return 2
     rules = [(k, re.compile(v)) for k, v in PATTERNS.items()]
-    rules.append(("private word", re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + r")\b", re.I)))
+    if words:
+        rules.append(("private word", re.compile(r"\b(?:" + "|".join(map(re.escape, words)) + r")\b", re.I)))
     files, hits = [f for f in out.split("\0") if f], 0
     for f in files:
         p = ROOT / f
