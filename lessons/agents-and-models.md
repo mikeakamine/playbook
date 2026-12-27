@@ -12,6 +12,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Comparison runs set effort explicitly and check what the runtime actually recorded.
+
 ### State the failing input and required result in repairs
 
 **What happened:** Repair wording itself caused repeat failures. After briefs were limited to the failing input and required result, with assertion changes checked against the original requirement, first-pass approvals went from 4/5 to 5/5 and repairs from 2 to 0 in one comparison. The work differed between runs.
@@ -24,6 +26,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 **When it does not apply:** A verified implementation constraint must also be carried into the repair.
 
 *How sure: tested against an alternative.*
+
+**Outcome:** Still used, and it worked. Repair instructions state the failing input and required result, with early runs showing fewer repeat repairs.
 
 ### Verify the downstream write before reporting agent success
 
@@ -38,6 +42,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places, and it worked. One scheduled job now requires proof of the write; sibling jobs in the same wrapper still trust a clean exit.
+
 ### Persist the inputs the model actually saw
 
 **What happened:** An agent reasoned over a prepared batch, but the result writer attached its decisions to rows fetched again at submission time. A later refresh could replace input values under an earlier decision, leaving the record unable to show what the model had evaluated.
@@ -50,6 +56,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 **When it does not apply:** The inputs are already immutable and looked up by their exact version.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Decisions are saved against the snapshot the model was shown, and a test guards it.
 
 ### Check research coverage before trusting a negative finding
 
@@ -64,6 +72,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places. Search counts and coverage grades are still recorded, but one submission path can no longer flag an exhausted search budget.
+
 ### Bind human approvals to the offered work
 
 **What happened:** A dispatcher used the nearest available options file to interpret an approval. When two offers existed, one approval launched work in both across two polls. The fix bound the approval to the specific offer the person saw.
@@ -74,6 +84,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 - Test two outstanding offers and a replay of the same response.
 
 *How sure: seen once.*
+
+**Outcome:** Replaced, and it worked. The approval-reply launcher that applied this was superseded by automatic starts that need no per-run approval.
 
 ### Key handoffs by unique run ID
 
@@ -88,6 +100,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places. State files use unique IDs, but the readable handoff file is still named by session name; the fix is still open.
+
 ### Use the allocated worktree path and verify its branch
 
 **What happened:** Guessing the next worktree slot put six files on another agent's branch. A revert restored the original file contents but left two extra commits, so any review tied to the earlier revision would leave the new branch head unreviewed.
@@ -98,6 +112,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 - Check whether a recovery commit changed the revision covered by approval.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places. Workers now use the path the allocator returns, but nothing requires checking the branch before the first write.
 
 ### Make pending approvals visible to the merge tool
 
@@ -112,6 +128,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The merge tool refuses work named in an unanswered question, and tests cover it.
+
 ### Verify stale holds against repository state before skipping work
 
 **What happened:** A picker saw only 3 of 955 open items. Its fast path skipped Git, paused work stayed invisible indefinitely, and several project entries resolved to directories that did not exist. Running the full check added about 1.3 seconds per run.
@@ -124,6 +142,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 **When it does not apply:** An explicit hold still applies.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. The picker verifies old holds against the repository and records why each candidate was rejected.
 
 ### Stop after the headless job writes its result
 
@@ -138,6 +158,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Scheduled runs must leave proof of completion, and long steps run in the foreground or outside the model.
+
 ### Let the model research before requiring structured output
 
 **What happened:** Forcing a particular result tool made the model call it before it could search, so it returned literal placeholders. With automatic tool selection, it could research first, while the caller handled paused responses and prompted once for the final tool call if needed.
@@ -150,6 +172,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 **When it does not apply:** All evidence is already in the prompt and the first action should be the structured response.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. The model may research first and then return its structured result.
 
 ### Keep model output examples out of extractor syntax
 
@@ -164,6 +188,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Example blocks cannot be picked up as results, placeholders are rejected, and a test covers it.
+
 ### Edit the canonical source for generated instructions
 
 **What happened:** A hand edit changed one generated reviewer prompt while leaving its companion agent definition stale. The next render would also have erased the edit. Moving the wording into the shared source let both outputs regenerate consistently.
@@ -176,6 +202,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 **When it does not apply:** The file is maintained directly and has no generator.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Agent definitions are generated from one source and checked for drift.
 
 ### Expire abandoned claims after a grace period
 
@@ -190,6 +218,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Planning and launch share one test for whether a claim is still alive.
+
 ### Tie the default timer to the decision the user saw
 
 **What happened:** An automatic decision could inherit the original display time after its proposed default, class, or reversibility changed. The repair required those fields to match the timer's recorded metadata. A related repair also held defaults when decision history was unreadable. A decision-expiry tool could apply a changed default before the user had seen it. A separate reconciliation required each answer to be interpreted against the exact recommendation originally presented.
@@ -202,6 +232,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 **When it does not apply:** The action has no user review period.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. A changed proposal restarts its review timer, and unreadable history blocks automatic action.
 
 ### Replace guesses about preferences with dated user comments
 
@@ -216,6 +248,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The writing agent reads dated comments in the user's own words instead of keyword guesses.
+
 ### Keep one maintained copy of a production prompt
 
 **What happened:** A hand-copied prompt drifted and silently dropped four output columns. Serving the prompt from one maintained source removed the duplicate that could drift.
@@ -228,6 +262,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 **When it does not apply:** The prompt variants are intentionally different and have separate output contracts.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places. The main path loads one served prompt, but an older second copy still exists and has drifted.
 
 ### Save handoffs that survive an aborted successor
 
@@ -242,6 +278,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. A new run recovers unfinished work back to the last normal close.
+
 ### Enforce shared agent permissions through the tools
 
 **What happened:** One agent never loaded the written rules, leaving any behavior enforced only by those instructions unprotected. The session moved the discussion about relaxing restrictions to checks Git could enforce.
@@ -255,6 +293,8 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places, and it worked. Local tools block many unsafe actions. Enforcing the same rules on the server is separate work.
+
 ### Replay proposed gates against outputs users already liked
 
 **What happened:** A script editor was tried on three episodes with user feedback and two the user liked. It caught most recorded issues, missed some, and raised two or three false alarms on each liked episode. The editor was advisory and could not hold publication.
@@ -265,3 +305,5 @@ Running several agents, prompts, model choice and approvals. 21 lessons, stronge
 - Start in advisory mode when false alarms could interrupt delivery.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places. The editor ships as advice only; the replay against liked outputs was not found as a repeatable check.

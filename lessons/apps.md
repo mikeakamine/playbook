@@ -14,6 +14,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places, and it worked. Expiry was added for one data source; other sources on the same chart still have no age limit.
+
 ### Keep production writes out of simulator builds
 
 **What happened:** A simulator reported itself as a phone and passed a phone-only sync guard. It twice wiped a production mirror by uploading an empty local set. In the documented recovery, 174 rows were restored from a snapshot.
@@ -28,6 +30,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places, and it worked. Most apps follow it.
+
 ### Flush the last update after throttling writes
 
 **What happened:** A widget's five-second throttle wrote the first update and skipped later updates inside the throttle window. In a comparison using the same cold-cache setup, the old widget stayed stale, while a coalesced trailing write brought the revised widget into agreement with the app after about nine seconds.
@@ -41,6 +45,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: tested against an alternative.*
 
+**Outcome:** Still used, and it worked. A trailing write publishes the last update after throttling.
+
 ### Read form values back before previewing
 
 **What happened:** Browser automation appended a new value to one left in a form from a previous submission. The form rejected the result. On a separate entry the same day, typed quantities silently failed to persist.
@@ -51,6 +57,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 - Compare the preview with the original instructions before submitting or handing off.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places. The rule is saved for one working folder only, so sessions started elsewhere do not load it.
 
 ### Check deployed ancestry before publishing from a checkout
 
@@ -66,6 +74,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Confirm what is live before deploying. No code enforces it.
+
 ### Trace every delayed write through cancellation and deletion
 
 **What happened:** After the first review of a phone feature, every serious finding concerned work finishing after a lock, cancellation, or deletion. A checklist of delayed steps coincided with no timing findings on the rebuild, while a related change still had two.
@@ -78,6 +88,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** The operation has no delayed work or later state changes.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places, and it worked. It helped on one rebuild and in one app's tests, less on another piece of work, and never became a shared checklist.
 
 ### Defer writes that reenter the same publisher
 
@@ -92,6 +104,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Follow-on updates are deferred and combined, with no recurrence seen.
+
 ### Check push acceptance for the intended device
 
 **What happened:** The push service accepted the tablet's request and returned HTTP 500 for the phone's request, yet the alert was marked complete. The first role-based repair exposed another case when a reinstall left the old labelled token invalid and the replacement unlabelled. The corrected flow records invalid-token results and uses them to choose retry targets.
@@ -104,6 +118,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** Acceptance by the push service for any registered device satisfies the contract.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places, and it worked. The main alert paths check the intended device; one smaller notification path still counts any device as success.
 
 ### Check production data before reporting a simulator finding
 
@@ -118,6 +134,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Could not tell. Could not tell whether this habit is followed; no written rule or code for it was found.
+
 ### Keep loading and failed reads distinct from empty results
 
 **What happened:** A phone app started with empty collections that looked like successful fetches finding nothing. Cold launches briefly showed false empty states, and a failed load could leave the same message on screen indefinitely.
@@ -130,6 +148,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** The value is available synchronously and an empty value is authoritative.
 
 *How sure: seen several times.*
+
+**Outcome:** Still used, and it worked. Screens track loading, loaded and failed separately before showing an empty state.
 
 ### Make local resume part of cache invalidation
 
@@ -144,6 +164,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places. Most apps refresh when reopened; one app still reloads some screens only on first appearance or manual pull.
+
 ### Schedule widget entries that render expired data as stale
 
 **What happened:** A WidgetKit timeline with one entry kept showing an expired reading as live until the next refresh. A second timeline entry allowed the display to turn stale without a fetch. Another implementation put that entry exactly on a strict age boundary and stayed fresh for up to ~6h past 36h.
@@ -156,6 +178,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** The surface already reevaluates freshness at the required boundary.
 
 *How sure: seen several times.*
+
+**Outcome:** Still used, and it worked. Widgets still schedule an entry for the moment data goes stale, and a check guards it.
 
 ### Resolve visible rows to stable IDs before mutating
 
@@ -170,6 +194,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Still used. Sorted lists still resolve the swiped row to the item itself before deleting; no test guards it.
+
 ### Verify generated bundle metadata in the built app
 
 **What happened:** An Xcode build completed without warnings and omitted an array-valued URL registration from its generated property list. An explicit property list restored the registration and added a device requirement that could prevent installation.
@@ -182,6 +208,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** The change has no effect on generated packaging or installation metadata.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places, and it worked. Settings are still checked in the built app when they change, but release tooling checks only identifiers and versions.
 
 ### Return expected form errors as structured action results
 
@@ -196,6 +224,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places. Some forms return readable errors as results, but at least one expected conflict is still thrown.
+
 ### Match the server's text length unit on the client
 
 **What happened:** An in-app Swift reply field counted grapheme clusters while its JavaScript server enforced a limit of 500 UTF-16 code units. Emoji and combining characters could pass the in-app check and still be rejected by the server. The separate lock-screen reply offered no live limit feedback or way to correct a rejected reply.
@@ -209,6 +239,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places. One reply field matches the server's length unit; another phone field still counts visible characters.
+
 ### Check permissions from the operating system when retrying
 
 **What happened:** An iOS app persisted an 'asked' flag before requesting notification permission from the background, where the prompt might never appear. The flag prevented later attempts. The replacement retried while active only when iOS still reported the permission as undetermined.
@@ -219,6 +251,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 - Recheck an undetermined state on foreground entry and respect a recorded denial.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places. Most apps ask the operating system, but one reminder path still relies on a saved 'asked' flag.
 
 ### Keep background playback startup out of polling gates
 
@@ -233,6 +267,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The playback wait runs only in the foreground, and tests cover background and remote-play cases.
+
 ### Set explicit styles on separate SwiftUI row actions
 
 **What happened:** Two buttons in one SwiftUI Form row used automatic styling, so a tap could trigger both sending and discarding a queued change. The fix applied `.buttonStyle(.borderless)` to each button.
@@ -244,6 +280,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** The buttons are in separate rows or already have independent targets.
 
 *How sure: seen once.*
+
+**Outcome:** Still used. Independent row buttons still carry explicit styles.
 
 ### Encode optional keys consistently in PostgREST batch inserts
 
@@ -258,6 +296,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Batch uploads still write explicit nulls for empty optional fields.
+
 ### Verify the installed artifact came from this build
 
 **What happened:** A device installer accepted an existing artifact in a persistent build directory even when the new build failed. Installation could report success while putting the previous binary on the device.
@@ -270,6 +310,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** You are deliberately reinstalling a known earlier artifact.
 
 *How sure: seen once.*
+
+**Outcome:** Replaced. Direct device installs gave way to a release pipeline that builds fresh and checks the build number.
 
 ### Put text for browser language detection in the initial HTML
 
@@ -284,6 +326,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Public content is still rendered on the server first; the fix was measured to work.
+
 ### Inspect the rendered screen before review
 
 **What happened:** The test suite reported 348 passing tests. Inspecting the rendered phone screen showed that the controls covered their own hint.
@@ -297,6 +341,8 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places, and it worked. Screens are sometimes inspected, but no rule requires it before review.
+
 ### Refresh the reading view after a confirmed write
 
 **What happened:** A phone app's list could show old data for up to 15 minutes after the server accepted a change. The repair refreshed the list on write confirmation and when its paired data source changed.
@@ -309,3 +355,5 @@ Phone apps, widgets, screens and web pages. 24 lessons, strongest first. The cor
 **When it does not apply:** The read model already receives authoritative write updates.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. The list still refreshes as soon as the server accepts a change, with a test.

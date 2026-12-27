@@ -12,6 +12,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: tested against an alternative.*
 
+**Outcome:** Still used. Sprint estimates are still calibrated from past jobs and frozen at the start.
+
 ### Check mergeability before spending an independent review
 
 **What happened:** Of 93 built branches awaiting review, 28 conflicted with the target and could not land through that review path. A later check found 7 of 30 conflicting heads already had evidence that the work had landed through another branch.
@@ -24,6 +26,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 **When it does not apply:** The review is explicitly meant to assess an unmergeable draft.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places. The landing tool checks for conflicts before review, but direct review runs do not.
 
 ### Run deterministic checks before paying for review
 
@@ -38,6 +42,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: seen several times.*
 
+**Outcome:** Still used. Tests now run before paid review, both in the landing tool and in the sprint rules.
+
 ### Check current behavior before reserving a worktree
 
 **What happened:** One screening pass avoided 11 duplicate dispatches, but two still slipped through because their checks showed that a code path existed without testing its behavior. A later run found about a dozen already-fixed items by checking current code, with two slipping through when a worktree was reserved first. One automatic batch admitted 4 of 8 jobs that were already fixed. After a 30-second check of main was added, the next batch initially reported 0 of 10 stale admissions while flagging one case whose cited code was only on an unmerged branch. The following report counted one stale admission in that batch.
@@ -50,6 +56,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 **When it does not apply:** The assigned task is to investigate whether the problem exists.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places, and it worked. Sprints screen for already-fixed work by searching the code, but do not require reproducing the problem first.
 
 ### Score review severity separately from bug detection
 
@@ -65,6 +73,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: tested against an alternative.*
 
+**Outcome:** Still used. Reviewer trials still score bug detection, blocking calls and the final verdict separately.
+
 ### Bind passing review evidence to the current artifact
 
 **What happened:** A publication gate could clear a verdict awaiting listening if it counted zero unheard clips, even when there were no clips. It could also accept a record for an earlier render. In the same pipeline, exact matching on every hash could drop a human rejection because an unrelated hash was unreadable. The repairs check that clearance applies to the current artifact and preserve a rejection when the affected artifact can still be identified.
@@ -77,6 +87,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 **When it does not apply:** There is no durable review decision or downstream action that relies on it.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Publishing still requires review evidence tied to the current version, and tests guard it.
 
 ### Sample outputs the model calls high confidence
 
@@ -91,6 +103,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. A stronger model still checks uncertain answers and a sample of confident ones, built into the renaming tool.
+
 ### Make review tools fail explicitly when review never ran
 
 **What happened:** A review tool returned success when launched from the wrong shell. The merge tool ran its own review before allowing the merge. The eventual shell check needed a repair for an invocation with a shell flag.
@@ -101,6 +115,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 - Exercise the wrong-shell case with and without invocation flags.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. The review tool now fails loudly when it cannot run, with tests covering the wrong-shell cases.
 
 ### Count who could benefit before building
 
@@ -115,6 +131,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places, and it worked. Counting beneficiaries first stopped one build, but it never became a written planning step.
+
 ### Smoke-test required runtimes before selecting work
 
 **What happened:** A batch was planned around a mobile simulator without checking that it could run. The blocker surfaced 14 minutes in and held five finished changes.
@@ -127,6 +145,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 **When it does not apply:** The declared outcome is source-only and needs no runtime confirmation.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places, and it worked. Checking the runtime first worked the next time, but it was never built into planning.
 
 ### Key saved reviews to the revision across worktrees
 
@@ -141,6 +161,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places, and it worked. Saved reviews are now found by revision across working folders; follow-ups are deduplicated by identifier, not by overlap.
+
 ### Measure effort with the harness
 
 **What happened:** One run measured small and medium builds at 4-13 min against estimates of 60-100 min. Agents' own time reports were 3-8x high, and review plus repair took more effort than building. One run took 91 minutes of building against 55 estimated and 25 repair rounds against 8 estimated. Another recorded 199.4 minutes across scored work against 197.8 estimated and needed 13 repair rounds against 5.5 estimated.
@@ -153,6 +175,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 **When it does not apply:** The task is trivial enough that measurement would cost more than the planning decision.
 
 *How sure: seen several times.*
+
+**Outcome:** Still used, and it worked. Estimates are still frozen up front, scored against measured time and used to recalibrate.
 
 ### Fix false-positive checks at the source
 
@@ -167,6 +191,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. It remains a standing rule, and misfiring checks have since been repaired rather than worked around.
+
 ### Give reviewers check results for the exact revision
 
 **What happened:** A review reported a build as unverified even though it had passed, because the result never reached the reviewer. In a later run, all three reviews that received revision-bound evidence had no caveats about the attached checks. A separate landing retry reused its approval after correcting the test runner without changing the revision.
@@ -180,6 +206,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places. Check results reach reviewers only when someone writes them into the brief by hand.
+
 ### Verify each reader-facing claim against its source
 
 **What happened:** In a research run, 26 of 186 checked claims were mismatched or unverifiable. In a separate run, both reader-facing changes initially made claims their data could not support. That review called for checking each claim against its evidence. The next run reviewed different work and recorded no first-review failures for unsupported claims, though other findings remained.
@@ -190,6 +218,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 - Test a counterexample in which the input should produce a narrower or unknown claim.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places. A claim-checking tool was built but never wired in; some research roles still require sources.
 
 ### Keep unrelated changes out of the final repair
 
@@ -204,6 +234,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: tested against an alternative.*
 
+**Outcome:** Used in some places, and it worked. Repair instructions are now narrow, but nothing tells builders to move side improvements elsewhere.
+
 ### Match build evidence to canonical repository identity
 
 **What happened:** Build evidence could be credited to the wrong repository when independent repositories had the same branch name. The planner grouped linked worktrees by their common Git directory and refused ambiguous matches instead of accepting the first branch it found.
@@ -215,6 +247,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Build evidence is still tied to the true repository, guarded by tests.
+
 ### Record both revisions that define a reviewed diff
 
 **What happened:** A reviewer recorded the reviewed tip under the expected field but used a different field name for the base. Downstream tooling reconstructed the base from reflogs, and timing around a merge could misclassify covered commits. The review log was changed to carry the exact base in the field its consumer reads.
@@ -225,6 +259,8 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 - Test a merge that lands in the same recorded second as the review.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Reviews still record both ends of the change under names the enforcing tool reads.
 
 ### Separate maintenance from the rotation that allocates work
 
@@ -238,3 +274,5 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 **When it does not apply:** Maintenance is intentionally one of the categories that receives an allocation.
 
 *How sure: seen once.*
+
+**Outcome:** Replaced, and it worked. The side-by-side clean-up was swapped for counting the share over primary turns only, which clean-ups cannot shift.

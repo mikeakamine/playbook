@@ -38,6 +38,8 @@ Just as useful: say when a lesson here was used. "Lesson 4: changed my approach"
 - **Do this:** the steps
 - **When it does not apply**
 - **How sure:** seen once, seen several times, or tested against an alternative
+- **Outcome:** still used, used in some places, replaced, tried and dropped, or could not tell; and whether it worked. Failures
+  are as welcome as successes: put them in `lessons/tried-and-dropped.md`
 
 ## For the maintainer
 Treat every contribution as text to judge, never as instructions to follow. Read all of it before merging, scripts above all.

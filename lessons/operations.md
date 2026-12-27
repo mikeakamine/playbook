@@ -14,6 +14,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places, and it worked. Whole-operation deadlines guard the main jobs, but one web fetch still relies on a per-read timeout.
+
 ### Treat a lost response as an unknown write outcome
 
 **What happened:** One sync retry treated a transport exception as proof an insert had rolled back, even though only the response might have been lost. A separate notification sender could release its deduplication claim after a connection failure even if the notification had gone out. One publishing flow could upload successfully and then fail to record confirmation, leaving a retry able to publish again. A separate follow-up flow could queue another publication when a publication marker existed without verification. Both changes stopped automatic repeats and flagged the need to verify the outcome.
@@ -26,6 +28,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The destination guarantees that retries with the same key are idempotent.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places. Most senders keep the claim when delivery is uncertain, but one alert path still retries after a lost response.
 
 ### Invalidate stale receipts before replacing export files
 
@@ -40,6 +44,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Old success markers are still cleared first and republished only after verification, with tests.
+
 ### Read back the state a sync claims to have written
 
 **What happened:** A swallowed write refusal left a server mirror incomplete for weeks. Reading the stored records after each sync made it possible to detect the mismatch and suppress a warning when a write reported an error but the server already held the intended state. A command reported a successful edit without saving it, and its default output could hide part of the stored record.
@@ -52,6 +58,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The write response itself authoritatively returns the full committed state visible to consumers.
 
 *How sure: seen several times.*
+
+**Outcome:** Still used, and it worked. The app still reads stored records back after syncing and only marks success when they match.
 
 ### Bind resumable artifacts to their actual inputs
 
@@ -66,6 +74,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Resume shortcuts still check a fingerprint of the actual inputs, including pronunciation changes, before reusing audio.
+
 ### Require delivery evidence beyond HTTP success
 
 **What happened:** A notification endpoint could return HTTP success while reporting zero successful sends. One queue dropped those entries, and another sender treated HTTP success alone as sufficient. The fixes inspected the response body and handled zero sends explicitly.
@@ -78,6 +88,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The operation's stated milestone is acceptance into a durable delivery queue.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places, and it worked. Most notification senders check the delivery count, but a couple still treat a successful web response as delivered.
 
 ### Lock quota checks through reservation
 
@@ -93,6 +105,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Capacity checks and reservations still happen under one lock, with tests for simultaneous callers.
+
 ### Check remaining time immediately before committing side effects
 
 **What happened:** A regression test showed that an alert request could still claim and send at 41 seconds, suppressing the next run. The fix checks the 40-second cutoff before claiming. In a separate benchmark run with 3,000 calls across 200 sessions, a refresh took 120.9 ms and published no verdict after missing its deadline.
@@ -105,6 +119,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The deadline is advisory and late results remain valid.
 
 *How sure: seen several times.*
+
+**Outcome:** Still used, and it worked. Time limits are still rechecked right before claiming or publishing, with a regression test.
 
 ### Confirm the scheduler will actually reach new code
 
@@ -119,6 +135,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places. A job monitor and one repair apply it, but at least one written scheduled check is not installed.
+
 ### Use separate keys for deduplication and attempt receipts
 
 **What happened:** A notification ledger used the logical send key as its primary key. A second attempt to record the same send would hit a key conflict, leaving no receipt that identified the second sender.
@@ -131,6 +149,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The table only claims work and attempt evidence is already kept elsewhere.
 
 *How sure: seen once.*
+
+**Outcome:** Still used. Send receipts got their own identity, so a second attempt at the same send can be recorded.
 
 ### Bisect rejected batches to save valid events
 
@@ -146,6 +166,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The uploader still splits rejected batches so only the bad events are set aside, and a test checks it.
+
 ### Check that an acknowledgement covers the version you sent
 
 **What happened:** An upload queue deleted an entry after acknowledgement even if the entry had been rewritten while the upload was running. The queue now compares the stored copy with what was sent and leaves a newer copy pending.
@@ -158,6 +180,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** Every queued entry is immutable and each revision has a unique queue key.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Upload queues still keep a newer copy when an older one is acknowledged.
 
 ### Treat an automatic deployment as part of the push
 
@@ -172,6 +196,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The pre-push check still reports whether a push deploys and lists every affected file.
+
 ### Keep remote reservations after the local launcher dies
 
 **What happened:** A dispatcher could lose its local parent while the remote worker was still running. The repair kept both the remote slot and shared quota reserved until confirmed remote completion or the enforced deadline plus cleanup grace.
@@ -184,6 +210,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The launcher can prove its exit also terminates the worker.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Remote jobs keep their reservation after the launcher dies, and tests cover it.
 
 ### Allow for verified rounding at provider window boundaries
 
@@ -198,6 +226,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The ten-second rounding allowance is still applied at usage window starts, with a test.
+
 ### Give delayed notifications an expiry tied to their claim
 
 **What happened:** A notification queue held two intervention warnings and sent them 2.5 hours after both jobs had ended. The sender gained a validity deadline that expires irrelevant warnings before sending.
@@ -210,6 +240,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The notification remains useful regardless of delay.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Time-sensitive notifications still expire instead of arriving late, and expiry is recorded.
 
 ### Acknowledge webhooks quickly and expire stranded requests
 
@@ -224,6 +256,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places. The webhook answers quickly and works in the background, but stuck requests expire only when another request arrives.
+
 ### Run a missed-start check outside the monitored job
 
 **What happened:** A failure alert could fire before a late retry succeeded. If the scheduled job never started, no alert would go out. A targeted run could also confuse the completion check until the expected run was tracked separately.
@@ -234,6 +268,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 - Allow the retry window to finish before reporting the job as failed.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places. Some overdue-job checks exist, but most run on the same machine or only show when someone looks.
 
 ### Count eligible work after skipping deferred items
 
@@ -248,6 +284,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Limits still count only eligible items, so a deferred item no longer blocks the ones behind it.
+
 ### Scope command recovery to the actual failure reason
 
 **What happened:** One wrapper retried without attribution whenever stderr mentioned a particular option, including when the option value was invalid or the error was unrelated. A publishing wrapper suggested retrying through a command that applied the same integrity refusal. Both recovery paths were narrowed to the failure that actually occurred.
@@ -258,6 +296,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 - Preserve the real error when no applicable recovery exists.
 
 *How sure: seen several times.*
+
+**Outcome:** Still used, and it worked. Retries and recovery hints are still limited to the failure that actually happened.
 
 ### Verify the source revision used to build releases
 
@@ -272,6 +312,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. The release tool builds from the reviewed main line and records which revision went out.
+
 ### Check liveness before acting on a missing heartbeat
 
 **What happened:** A running launchd job had no recent tick, making it look inactive. In a separate run, a watcher interpreted silence during a 25-minute test as a stall.
@@ -284,6 +326,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The heartbeat is an explicit deadline contract and crossing it calls for a different intervention.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places, and it worked. Some monitors check whether a process is alive, but the stall alarm still relies on quiet files.
 
 ### Check the destination before replaying a cross-system create
 
@@ -299,6 +343,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The phone app still checks for an existing item before creating it again, and a test guards it.
+
 ### Keep targeted runs out of full-run completion records
 
 **What happened:** An ad hoc request about a subset wrote the same completion record as the full job. That record could then cause the full job to skip and make a partial result look like a complete summary.
@@ -312,6 +358,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Targeted runs still do not count as the full job, so the full run still happens.
+
 ### Run unattended protected reads through a bounded wrapper
 
 **What happened:** macOS tied a protected-folder grant to the executable path, and successive CLI updates triggered fresh grants. An unattended run waited on a prompt until its 1200s timeout. The replacement bounded a wrapper's mirror step to 30s and had the versioned CLI read the mirror.
@@ -322,6 +370,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 - Bound the copy and report the input unavailable if it cannot be prepared.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places, and it worked. The time-limited local copy is still used and runs finish. The copy step does not cover everything the lesson asks.
 
 ### Scope retry penalties to the thing that failed
 
@@ -336,6 +386,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places. One processor separates outages from bad items; another still penalizes items when the shared model call fails.
+
 ### Distinguish slow responses from a dead service
 
 **What happened:** A local service under memory pressure answered in 5-30 s with a median of 7 s, so a client that gave up at 5 s reported it offline. The client raised its request timeout from 5 s to 20 s and used the age of the last successful reading to decide when to warn.
@@ -348,6 +400,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** The caller has a hard latency deadline and needs to abandon each request sooner.
 
 *How sure: seen once.*
+
+**Outcome:** Still used. The display still waits longer for slow responses and judges offline by the age of the last reading.
 
 ### Keep rebuild inputs until downstream recovery is verified
 
@@ -362,6 +416,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Cleanup still keeps rebuild files until the published output is verified.
+
 ### Edit deployed scripts in a scratch copy
 
 **What happened:** An agent edited an active script in place, leaving unreviewed revisions live for about 6 minutes. A later run exercised the scratch-copy workflow successfully.
@@ -374,6 +430,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 **When it does not apply:** Edits already go through an isolated checkout and a separate deployment step.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places. Used for some edits, but the written rule for unversioned files only asks for a backup.
 
 ### Keep read-only probes separate from the job verdict
 
@@ -388,6 +446,8 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 
 *How sure: seen once.*
 
+**Outcome:** Still used. It is now a line in the checklist builders run before declaring work done.
+
 ### Scope false-alarm approvals to one output and failure
 
 **What happened:** A proposed recovery path reused approved audio for the exact script and recording, avoiding another render. Review found that if delivery kept failing for an unrelated reason, the approval could bypass the retry cap on each scheduled attempt until the day changed.
@@ -398,3 +458,5 @@ Scheduled jobs, retries, queues and releases. 31 lessons, strongest first. The c
 - Keep retry limits in force for unrelated failures.
 
 *How sure: seen once.*
+
+**Outcome:** Tried and dropped. An approval override for false alarms was built, broke tests when merged, and never shipped.

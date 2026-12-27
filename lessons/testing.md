@@ -14,6 +14,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places. One project enforces it in the loader. Others use narrower guards.
+
 ### Verify the conflict branch with the deployed database role
 
 **What happened:** A mirror populated successfully when empty, then froze because duplicate rows took the update branch of an upsert and the client lacked UPDATE permission. A separate table needed real updates under the same restricted role, and its missing grant also caused repeated notifications.
@@ -24,6 +26,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 - Grant and test a narrowly scoped update when the conflict branch must change state.
 
 *How sure: seen several times.*
+
+**Outcome:** Replaced. The app stopped writing with a restricted database role; a server proxy now decides which writes may update.
 
 ### Test route gates with the framework's matcher
 
@@ -38,6 +42,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Route gate tests still run the real matcher through the framework and fail on unclassified routes.
+
 ### Make a regression test fail through the real entry point
 
 **What happened:** Reverting one call in a report builder left all 377 tests green while every displayed age reverted to time since last edit. A new test called the report builder itself and failed with that call removed.
@@ -48,6 +54,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 - Revert the critical line or restore the old behavior once to confirm the test catches it.
 
 *How sure: tested against an alternative.*
+
+**Outcome:** Still used, and it worked. Later fixes still record that the new test fails against the old behaviour.
 
 ### Reproduce broad suite failures on the untouched baseline
 
@@ -61,6 +69,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. The landing tool now reruns failing suites on the untouched base automatically.
+
 ### Run tests exactly as the merge tool runs them
 
 **What happened:** A reviewed branch was reverted during landing because a new test depended on a path the developer had set by hand. In a separate run, having builders run the full suite before review coincided with a drop from one test-triggered rollback to zero.
@@ -72,6 +82,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. The landing tool itself now runs its own test commands before review begins.
+
 ### Sample real outputs before committing to a fix
 
 **What happened:** Three clips suggested that generating a sentence separately would fix a speech defect. A follow-up check used 30 clips and found 6 correct results out of 12 with separate generation and 6 out of 12 with the original approach. In a separate comparison, allowing one retry when a revised evaluator detected the defect increased the number of correct results from 4 to 9 out of 12.
@@ -82,6 +94,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 - Keep the measured result separate from any claim about the feature being shipped.
 
 *How sure: tested against an alternative.*
+
+**Outcome:** Used in some places, and it worked. It worked when used, stopping a useless speech change, but no standing rule requires sampling before building.
 
 ### Test timeouts with work that ignores cancellation
 
@@ -96,6 +110,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen once.*
 
+**Outcome:** Still used. Timeout fallbacks are still exercised with a stalled worker that ignores cancellation, by a debug hook and a test.
+
 ### Check migration version uniqueness after merging branches
 
 **What happened:** Three differently named migration files shared one version after a clean Git merge. Each branch was collision-free alone, but the migration runner used the version to identify migrations, so the three files needed distinct versions.
@@ -107,6 +123,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Test suites now fail when two database migrations share a version.
+
 ### Verify benchmark fixtures reach the code being timed
 
 **What happened:** A refresh benchmark appeared to include 199 sibling sessions, yet the reader found zero first turns for them. Seeding a qualifying message made all 199 count. The fastest of five refreshes with the corrected fixture took 54.35 ms.
@@ -117,6 +135,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 - Report whether the timing is a minimum, median, or single run.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. The benchmark now seeds real records, checks how many were exercised and reports the fastest run.
 
 ### Sample a frozen process before adding instrumentation
 
@@ -130,6 +150,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 **When it does not apply:** The issue is a past freeze and no process or stack capture remains.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places, and it worked. Sampling frozen processes first stuck and found another deadlock, but the hang detector still runs on the thread it watches.
 
 ### Replay the action that produces the broken state
 
@@ -145,6 +167,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. The fix landed with a test that replays the cancellation through the normal action instead of editing stored data.
+
 ### Size heavy test concurrency per host
 
 **What happened:** A test with a 3-second wall-clock limit failed while another full suite ran on the same machine, causing a rollback. After a test-wait fix, the suite passed 1001 of 1001 three times under load. A separate trial capped heavy runs at two and observed no load-related failures.
@@ -157,6 +181,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 **When it does not apply:** The elapsed-time bound is itself a product requirement.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places, and it worked. Load flakes were fixed and Xcode work runs one at a time, but the general cap on heavy test runs was never written down.
 
 ### Replace test sleeps with a blocker the test releases
 
@@ -171,6 +197,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Concurrency tests still hold workers on a signal the test releases rather than on a timed sleep.
+
 ### Use real producer fixtures for cross-language parity
 
 **What happened:** A TypeScript port was checked against expected output generated by the original Python code at three dates, including matching and reversal details. Other ports ran both implementations over the same cases so boundary differences could be tested without a simulator.
@@ -183,6 +211,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 **When it does not apply:** The old implementation is known to be wrong for the cases being changed.
 
 *How sure: seen several times.*
+
+**Outcome:** Still used, and it worked. Ports are still checked against the original implementation's outputs as part of the test suites.
 
 ### Check localized speech errors alongside overall similarity
 
@@ -197,6 +227,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: tested against an alternative.*
 
+**Outcome:** Still used, and it worked. Every publish path still checks for missing or repeated passages against the exact rendered audio.
+
 ### Check output contents after template rendering
 
 **What happened:** A renderer reported that every section was mapped while dropping an entire section and substituting sample text. A separate regex edit also reported success after silently matching through the end of the document.
@@ -207,6 +239,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 - Assert that neighboring sections survive a targeted edit.
 
 *How sure: seen several times.*
+
+**Outcome:** Written down, not followed. The advice stayed in notes; the briefing renderer's own report is still what gets checked.
 
 ### Start execution timers when workers leave the queue
 
@@ -221,6 +255,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Timers still start when a worker begins, with a separate outer limit, and a test guards it.
+
 ### Separate failed parity probes from matching results
 
 **What happened:** A proxy parity check could treat matching error responses as proof that two access paths agreed. The repair made revoked access and matching errors fail verification. The client also stopped treating a proxy's HTTP 404 as a missing-migration error.
@@ -233,6 +269,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 **When it does not apply:** The case explicitly tests error-response parity.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places, and it worked. The comparison check fails on matching errors, with a test. Other comparisons have no such check.
 
 ### Force the simulator through the branch under test
 
@@ -247,6 +285,8 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 
 *How sure: seen once.*
 
+**Outcome:** Still used. The forced-stall hook and the record of which branch ran are still in the app.
+
 ### Rebuild from scratch to count compiler warnings
 
 **What happened:** An incremental Xcode build emitted diagnostics only for files it recompiled. Warnings in untouched files vanished from both the build output and the issue navigator, making the project-wide count look lower.
@@ -259,3 +299,5 @@ Tests that pass for the wrong reason. 21 lessons, strongest first. The core less
 **When it does not apply:** You only need diagnostics from the files just changed.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Warning counts are still taken from fresh builds, and later changes report them that way.

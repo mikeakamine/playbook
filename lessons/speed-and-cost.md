@@ -14,6 +14,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Every attempt is still logged, including failures, with unknown usage left blank.
+
 ### Profile writes during routine state saves
 
 **What happened:** Every playback-position save made a phone app sort its entire library again and write about 8 MB to a temporary file. After the fix, a minute of simulated playback went from about 170 MB of writes to about 0.15 MB. The physical-device improvement was still unverified.
@@ -24,6 +26,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 - Rerun the same workload after the change and verify physical devices separately.
 
 *How sure: tested against an alternative.*
+
+**Outcome:** Still used, and it worked. The write measurement became a test, and later device readings confirmed a very large drop.
 
 ### Shrink the coordinator context that gets resent
 
@@ -38,6 +42,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Work is still delegated with short briefs. Closing the coordinator early was also tried and did not lower the cost.
+
 ### Clock and score repair work when comparing reviewers
 
 **What happened:** In one replay with the same model, medium and highest effort both matched 29 of 30 reference verdicts. Medium found 27 of 40 known blockers versus 30 of 40 at highest effort, flagged 26 additional blockers versus 37, and averaged 0.6 minutes per review versus 2.0. Each effort level ran once, and live repair rounds were unmeasured.
@@ -48,6 +54,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 - Shadow the candidate on live reviews and measure the repair rounds it actually creates before changing the gate.
 
 *How sure: tested against an alternative.*
+
+**Outcome:** Used in some places. Replays now track speed and extra findings, but the planned live shadow trial has not run.
 
 ### Measure model cost per completed task
 
@@ -62,6 +70,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: seen once.*
 
+**Outcome:** Still used. Models are still compared on cost per finished, accepted task.
+
 ### Audit streamed usage against an independent meter
 
 **What happened:** A collector kept the first usage snapshot for each streamed request, reporting 7.7k output tokens where the provider reported 129.6k. Its cross-check agreed because it repeated the same first-snapshot rule.
@@ -74,6 +84,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 **When it does not apply:** The provider defines each record as a usage increment instead of a cumulative snapshot.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. The usage collector now keeps the largest running count per request, guarded by a test.
 
 ### Measure cold starts before changing the loading UI
 
@@ -88,6 +100,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: seen once.*
 
+**Outcome:** Still used, but it did not help. Timing traces stayed in the app, but the freeze turned out to be a deadlock found by sampling the hung process.
+
 ### Resume expensive pipelines from completed artifacts
 
 **What happened:** An upload failed after generation and rendering had already finished. Retrying from the source paid for rendering again, so the pipeline added a publish-only path that reused the completed output.
@@ -100,6 +114,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 **When it does not apply:** The intermediate artifact is incomplete, invalid, or too stale to publish.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Delivery can still be retried on its own, reusing finished audio, and tests guard that path.
 
 ### Check which billing mode a subprocess inherited
 
@@ -114,6 +130,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places, and it worked. Model jobs strip metered keys and several verify billing first, but the general scheduled-job runner skips the verification.
+
 ### Deduplicate replayed usage by stable event ID
 
 **What happened:** Resumed and forked sessions copied prior messages into new transcript files. In one usage audit, 53% of the records were duplicates. Deduplicating by message ID removed that source of inflation.
@@ -126,6 +144,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 **When it does not apply:** The metric intentionally counts every replay or includes separately billed replay events.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Usage is still counted once per message ID, with tests covering copied and forked history.
 
 ### Poll existing telemetry without waking a model
 
@@ -140,6 +160,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: seen several times.*
 
+**Outcome:** Used in some places, and it worked. Most polling now runs as plain code, but at least one daily check still wakes a model just to look.
+
 ### Measure compaction using cache reads
 
 **What happened:** On the same records, a detector flagged 5 possible compactions using total prompt size and 217 using cache reads. Compaction rewrote the reduced context, so new cache writes largely offset the read drop in the total.
@@ -153,6 +175,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: tested against an alternative.*
 
+**Outcome:** Still used. The usage dashboard still detects compaction from cache reads, while the collector also reads explicit compaction markers.
+
 ### Reserve quota for review and closeout
 
 **What happened:** In one run, usage in the short quota window went from 8% to 72% in 95 minutes while weekly usage moved from 76% to 83%. In another run, new builds stopped before the run's target, but the account-wide reading finished 1 percentage point over it during closeout.
@@ -163,6 +187,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 - Measure the reserve used at closeout and adjust it from repeated observations.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places. Sprint rules still ask for a review reserve, but code projects burn rate and nothing tunes the reserve from closeouts.
 
 ### Cap request concurrency before the transport queues it
 
@@ -177,6 +203,8 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 
 *How sure: seen once.*
 
+**Outcome:** Used in some places. Concurrency is still capped with visible items first, but request starts are not paced against per-minute provider limits.
+
 ### Count overlapping telemetry fields only once
 
 **What happened:** A report summed reasoning tokens on top of output tokens even though output already included them. The regression total dropped from 195 to 160 tokens after the chart and total were corrected. The collector also used verified version metadata to decide whether a recorded zero was meaningful.
@@ -189,3 +217,5 @@ Slow jobs, wasted work and what usage numbers hide. 15 lessons, strongest first.
 **When it does not apply:** The provider documents the counters as disjoint.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. The double count was fixed in the main code and a fixed test case guards it.

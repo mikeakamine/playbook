@@ -14,6 +14,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Sensitive data was moved behind server checks and direct client access was revoked.
+
 ### Allowlist the contents of a public build
 
 **What happened:** Reviews of a checker for private material in a public build found two new gaps in each of three rounds. After switching to an explicit list of allowed names, the first review found no unlisted file or folder that passed, and a fresh public build passed the check.
@@ -28,6 +30,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 
 *How sure: tested against an alternative.*
 
+**Outcome:** Still used, and it worked. The public build is still checked against an allowed list, with its own tests.
+
 ### Keep untrusted database writes out of agent prompts
 
 **What happened:** When an unattended agent reads database text, the permissions governing who can edit that text become part of the agent's input boundary.
@@ -39,6 +43,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Anonymous writes to data that agents read were removed.
+
 ### Restrict what agents can read before screening replies
 
 **What happened:** Reply screening happens after an agent reads its inputs, so it cannot enforce read permissions. A task that requires a snapshot also needs a clear rule for what happens when the snapshot is missing.
@@ -49,6 +55,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 - Test that an excluded root and a missing snapshot both prevent the read.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Unattended reply agents still read only allowed, snapshotted folders, and tests cover the refusal.
 
 ### Test database permissions as the actual caller
 
@@ -63,6 +71,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Database permissions are now revoked from the actual client roles and probed as those roles.
+
 ### Test production access on the deployed revision
 
 **What happened:** A hosting protection setting covered preview deployments while the production endpoint remained open. The first attempted fix deployed before its environment setting was saved, and production still returned 200 without authorization. After redeployment, missing and incorrect authorization returned 401.
@@ -73,6 +83,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 - Deploy after saving required settings and verify allowed and denied requests with the same care.
 
 *How sure: seen once.*
+
+**Outcome:** Still used, and it worked. Deployments are still followed by checks that protected live addresses refuse unauthenticated requests.
 
 ### Calibrate secret scanners on realistic non-secret data
 
@@ -87,6 +99,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Scanner rules were tuned on real data, cutting false alarms from thousands to a handful.
+
 ### Derive public summaries from controlled fields
 
 **What happened:** Removing the obvious generated text still left a metadata field that could carry the same private prose. A separate publication workflow found private context in generated free-text fields and removed those fields from its outward-facing source.
@@ -100,6 +114,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 
 *How sure: seen several times.*
 
+**Outcome:** Still used, and it worked. Outward summaries still drop generated prose, except where the owner later chose to allow the reader full text.
+
 ### Require explicit enablement for real side effects
 
 **What happened:** A development server held live send credentials, and its missing authentication secret disabled the old gate. The route began rejecting requests without a configured secret and required a separate setting before it could send real notifications.
@@ -110,6 +126,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 - Test unset configuration and dry-run mode separately.
 
 *How sure: seen several times.*
+
+**Outcome:** Used in some places, and it worked. Missing credentials now block requests everywhere checked; a separate live-send switch exists in only some apps.
 
 ### Validate identifiers before printing pasteable shell commands
 
@@ -124,6 +142,8 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 
 *How sure: seen once.*
 
+**Outcome:** Still used, and it worked. Invalid identifiers never become copyable commands, and a test guards this.
+
 ### Inspect committed content before declaring a secret exposed
 
 **What happened:** An agent found a tracked file containing a local secret and told the operator to rotate it. Inspection later showed the committed content was a blank template. The earlier check had established only that the file was tracked.
@@ -136,3 +156,5 @@ Access rules, secrets and what agents may read. 11 lessons, strongest first. The
 **When it does not apply:** Exposure has already been independently confirmed.
 
 *How sure: seen once.*
+
+**Outcome:** Used in some places. It is a remembered rule, and the scan before publishing reads committed content.
