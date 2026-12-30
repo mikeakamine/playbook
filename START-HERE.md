@@ -4,6 +4,7 @@ Before working out an approach from scratch, look for it here.
 
 | You are about to... | Read |
 |---|---|
+| Decide what to build, or improve an app, web app, tool or process | `skills/product-study` |
 | Speed up something slow | Lessons 1 to 3 |
 | Fix something that already failed twice | Lessons 4 and 5, then `skills/pre-gate` |
 | Say work is done | `skills/pre-gate` |

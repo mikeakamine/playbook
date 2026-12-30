@@ -1,5 +1,5 @@
 # Review and planning
-Reviewing, estimating and choosing work. 19 lessons, strongest first. The core lessons are in [README.md](README.md).
+Reviewing, estimating and choosing work. 21 lessons, strongest first; the two newest are at the end. The core lessons are in [README.md](README.md).
 
 ### Calibrate estimates on later jobs and freeze their ranges
 
@@ -276,3 +276,37 @@ Reviewing, estimating and choosing work. 19 lessons, strongest first. The core l
 *How sure: seen once.*
 
 **Outcome:** Replaced, and it worked. The side-by-side clean-up was swapped for counting the share over primary turns only, which clean-ups cannot shift.
+
+### Find the problem before asking AI for ideas
+
+**What happened:** Idea lists written straight from "what do rivals have?" were plausible and rarely surprising. One study instead read about
+1,450 public reviews for how each feature worked and how people reacted to that. The clearest finding was a pair: an estimate that *explained*
+how people felt was disputed in about 3 of 50 mentions, while a score that *overruled* how they felt was called wrong in about 15 of 27 low
+reviews that mentioned it. A feature list would have shown two similar numbers.
+
+**Do this:**
+- Record what a feature does, how it does it, how people reacted to that how, and your guess at why.
+- Look for the same job done two ways with opposite reactions.
+- Only then write ideas, several per problem.
+
+**When it does not apply:** The person has already asked for something specific. Build that.
+
+*How sure: seen once.*
+
+**Outcome:** Still used, adopted too recently to judge. The steps are in `skills/product-study`.
+
+### Try to kill an idea on real data before showing it
+
+**What happened:** An independent reviewer read six scored ideas and found none ready as written. The top one was supported by praise for a
+neighbouring feature. The reviewer's own replacement sounded better, and then failed a test on past records that took minutes to run.
+
+**Do this:**
+- Ask whether the evidence is about this idea or the one next to it.
+- Write the pass mark first, then replay the idea over past data.
+- Show only what survives, and list what did not.
+
+**When it does not apply:** There is no past data. Say it is untested and ship the smallest version with a use count.
+
+*How sure: seen in three studies, all in one setup on one day.*
+
+**Outcome:** Still used, adopted too recently to judge.

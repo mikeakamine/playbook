@@ -1,12 +1,12 @@
 # Lessons
 
-The 13 core lessons are below. Start with them. Another 177 are grouped by topic, for when you hit that kind of problem:
+The 13 core lessons are below. Start with them. Another 179 are grouped by topic, for when you hit that kind of problem:
 
 | Topic | Lessons | About |
 |---|---|---|
 | [Speed and cost](speed-and-cost.md) | 15 | Slow jobs, wasted work and what usage numbers hide |
 | [Testing](testing.md) | 21 | Tests that pass for the wrong reason |
-| [Review and planning](review-and-planning.md) | 19 | Reviewing, estimating and choosing work |
+| [Review and planning](review-and-planning.md) | 21 | Reviewing, estimating and choosing work |
 | [Agents and models](agents-and-models.md) | 21 | Running several agents, prompts, model choice and approvals |
 | [Operations](operations.md) | 31 | Scheduled jobs, retries, queues and releases |
 | [Data](data.md) | 35 | Imports, syncs, stale values and missing rows |
@@ -16,7 +16,7 @@ The 13 core lessons are below. Start with them. Another 177 are grouped by topic
 Each one: what happened, what to do, and what became of it.
 
 ## Do these still hold up?
-On 2026-12-26 every lesson was checked against the current work, not just remembered:
+On 2026-12-26 every lesson then here (190) was checked against the current work, not just remembered. Newer ones are not counted:
 
 | Outcome | Lessons |
 |---|---|
