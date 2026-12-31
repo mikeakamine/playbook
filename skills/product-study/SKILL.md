@@ -16,9 +16,12 @@ Ideas can be cut so carefully that only small ones are left. So a study of an ap
 2. Keep the full list of what people liked or asked for, 20 or more if the evidence has them. "Others already have it" is not a reason to cut.
 3. Pick **one big bet per area**: the most loved thing there, in the form that fits what you hold. A small fix is not a bet.
 4. The reviewer improves bets instead of vetoing them. A bet stops only if it would harm the person, say something false that a label cannot
-   fix, or need an approval you do not have. Weak evidence becomes a note beside the bet.
-5. Build a first usable version of every bet, each with a use counter from day one. Code review stays as strict as ever.
-6. After about three weeks, let use decide: grow it, present it differently and try once more, or propose removing it. What the person says outranks the counter.
+   fix, or need an approval you do not have. That holds at any point, including when a later test shows it. Weak evidence becomes a note beside the bet.
+5. Build a first usable version of every bet that was not stopped, each with a use counter and a threshold from day one. Code review stays as strict as ever.
+6. Three weeks after the person can use it, let use decide. The clock starts at delivery, not when the study ends. What they say outranks the counter.
+   - Met the threshold: grow it.
+   - Counter broken, or some use on the first try: fix or present it differently, set a new date, and record no final verdict yet.
+   - Never opened, or little use a second time: propose removing it.
 
 Steps 4 and 5 below, at full strength, are for **converging**: working processes, choosing between versions of something in use, and anything costly to undo.
 
