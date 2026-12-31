@@ -8,7 +8,19 @@ description: Find product ideas worth building by studying what others do, how t
 Asked for ideas, an AI lists what rivals have. The list is plausible and dull, because it was asked for ideas before it had found a problem.
 This order fixes that: **evidence, then competing answers, then an attack, then a test, then the person.**
 
-The person is asked for nothing along the way. They set it off, and see only what survived.
+The person is asked for nothing along the way. They set it off, and see the full list with the bets marked.
+
+## Diverge first, converge on use
+Ideas can be cut so carefully that only small ones are left. So a study of an app, web app or tool starts wide:
+1. List every area the subject covers.
+2. Keep the full list of what people liked or asked for, 20 or more if the evidence has them. "Others already have it" is not a reason to cut.
+3. Pick **one big bet per area**: the most loved thing there, in the form that fits what you hold. A small fix is not a bet.
+4. The reviewer improves bets instead of vetoing them. A bet stops only if it would harm the person, say something false that a label cannot
+   fix, or need an approval you do not have. Weak evidence becomes a note beside the bet.
+5. Build a first usable version of every bet, each with a use counter from day one. Code review stays as strict as ever.
+6. After about three weeks, let use decide: grow it, present it differently and try once more, or propose removing it. What the person says outranks the counter.
+
+Steps 4 and 5 below, at full strength, are for **converging**: working processes, choosing between versions of something in use, and anything costly to undo.
 
 ## 1. Set the question
 - One subject, and one job people use it for.
@@ -84,6 +96,9 @@ Run three times in one setup, all on the same day. Whether anything it produced 
 | A phone app | About 1,450 public reviews of 12 other apps. None of six draft ideas was ready as written. The top one rested on praise for a different feature, and its replacement failed on real data. Three small ideas were queued, and a finished feature was found waiting |
 | A web page for approving decisions | Four ideas, none survived. The person mostly answers elsewhere, so improving the page would not have helped |
 | A process: how unattended work reports back | Four ideas became one. Every report repeated the same 136 requests, and the usual report had no new words in that list. An independent reader found 60 of the 136 no longer needed an answer. The reviewer found what the study had missed: some had already been answered and were still being asked |
+
+The phone app run was also too narrow. Its evidence held about 25 things people liked, six were drafted, and nothing it first proposed had
+shipped when the person asked why the result felt small. Diverging first is the change made in response; it has not been judged on use yet.
 
 Two patterns so far. The attack step changed the result every time. And records of what happened beat outside opinion for processes, while
 outside reactions mattered more for apps. Three runs are too few to rely on either. A tool for builders has not been tried on its own.
