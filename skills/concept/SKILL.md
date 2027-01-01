@@ -22,7 +22,7 @@ description: Bring clarity to a complex idea in four stages. Explore (what is tr
 | "test …", "cold read", "did it land", "who read it" | **Test** |
 | "pin walk <doc or deck>", "prep me on this deck" | Not a stage: annotate someone else's source, `tools/pinwalk.md` |
 | "A/B walk", "better 1 or 2", "what changed since I read it" | Not a stage: compare our own versions, `tools/abwalk.md` |
-| "animate the figures", "make the sketch move" | Not a stage: `concept.md`, "Animated stick figures", with `tools/sketchfig.py` |
+| "animate the figures", "make the sketch move" | Not a stage: `concept.md`, "Animated stick figures" |
 | "spinoff <slug>", "take this into its own session" | Not a stage: follow `spinoff.md` |
 | "resume <slug>", "continue the <slug> concept" | Read `<slug>/HANDOFF.md` and continue from the files, not from memory of a chat |
 | no stage given | The first stage whose output doesn't exist yet |

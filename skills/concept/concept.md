@@ -179,7 +179,7 @@ Use the first of these that fits, not all six:
 Documents and PDFs use 1 to 3 as static elements. Slides get one moment each and step on click; the one thing that may loop while someone talks is a drawing that acts out the slide's takeaway. If the eye lands on motion that isn't the takeaway, cut it.
 
 ### Animated stick figures
-For a slide, or the drawing at the top of a page, about people or agents doing something: a handoff, a review, a crowd joining in. `tools/sketchfig.py` draws and animates them as plain inline SVG, with three worked scenes to copy (`python3 tools/sketchfig.py demo out.html`).
+For a slide, or the drawing at the top of a page, about people or agents doing something: a handoff, a review, a crowd joining in. Draw and animate them as plain inline SVG and CSS.
 
 - **Write the sentence first, then act it out.** "One runner passes the baton; the next runs on with it." Every move is part of that sentence. Cut a move nobody could name, however lively it looks: legs that march on the spot say nothing.
 - **Move the features, never the whole figure.** Arms, legs, eyes and mouth. A figure that bobs or slides as one piece reads as a loading icon.
@@ -190,7 +190,7 @@ For a slide, or the drawing at the top of a page, about people or agents doing s
 - **A crowd is never in step.** Each flag and each wave gets its own speed and its own starting point, and no two share a speed. One shared beat looks mechanical. Draw the numbers from a seeded generator, so every build looks the same.
 - **The still has to make the point too.** Print, screenshots and reduced-motion settings show one frame: one mouth, one baton, mid-action. In a PDF, show three to five moments side by side.
 - **Animate one drawing, get the author's reaction, then do the rest.** Start from a still drawing that already works. Motion doesn't rescue a drawing that doesn't read.
-- **Check the built page by script, then look once.** `python3 tools/sketchfig.py check page.html` finds moves that are undefined, unused, malformed or missing the reduced-motion rule. Broken animations fail silently: the figure just stands still.
+- **Play the built page once, start to end.** Broken animations fail silently: the figure just stands still. Then turn on reduced motion and check that everything stops on a still that makes the point.
 
 ### When the idea changes a screen
 Show it with a walkthrough on that product's real component kit, not a hand-drawn box.
