@@ -9,7 +9,7 @@ Written so an agent or a person can use it without knowing where it came from.
 |---|---|
 | `lessons/` | One page of lessons on speed, quality, cost and process |
 | `knowledge-base/` | How to turn scattered notes into a graph that connects ideas, with a small working script |
-| `skills/` | Five reusable skills: product-study, pre-gate, handoff, distill, sprint-plan |
+| `skills/` | Six reusable skills: concept, product-study, pre-gate, handoff, distill, sprint-plan |
 | `tools/` | The check that keeps private content out of this repo |
 
 ## Rules for this repo
