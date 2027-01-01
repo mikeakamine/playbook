@@ -196,7 +196,7 @@ def check(page):
             bad.append(f"drawing {i}: an animation is malformed (order is name, seconds, timing, start, infinite)")
         bad += [f"drawing {i}: uses {x}, which is not defined" for x in sorted(used - defined)]
         bad += [f"drawing {i}: defines {x} and never uses it" for x in sorted(defined - used)]
-        if "skf-still" not in svg and "prefers-reduced-motion" not in css:
+        if not svg.split(">")[0].count("skf-still") and "prefers-reduced-motion" not in css:
             bad.append(f"drawing {i}: no reduced-motion rule")
         if not re.search(r'aria-label="[^"]+"', svg):
             bad.append(f"drawing {i}: no label")
