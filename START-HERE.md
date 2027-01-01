@@ -6,6 +6,7 @@ Before working out an approach from scratch, look for it here.
 |---|---|
 | Decide what to build, or improve an app, web app, tool or process | `skills/product-study` |
 | Think through, write up or present an idea | `skills/concept` |
+| Turn a page of reactions into a long agent run | `skills/kickoff` |
 | Speed up something slow | Lessons 1 to 3 |
 | Fix something that already failed twice | Lessons 4 and 5, then `skills/pre-gate` |
 | Say work is done | `skills/pre-gate` |
