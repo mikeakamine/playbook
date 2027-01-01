@@ -44,13 +44,13 @@ One line can be two kinds, and lines that say one thing can share a row (`- S1, 
 
 **First, the question itself.** Write the question this job answers in one line, then the bigger one it sits under. If answering the bigger one would change what gets built, answer that one, or make it a choice. A run can answer a good question that wasn't theirs.
 
-Go down this list. It is ordered by how often each was missed in past jobs (count out of 21):
+Go down this list, in order. The ones missed most often come first:
 
-1. **Who reads or uses it, and what for** (6)
-2. **A small test before the big build**, or a check on the claim everything rests on (4)
-3. **A finished thing it should look like** (3)
-4. **Where to start, when to stop, what it may spend** (3)
-5. **What shape it takes and where it lives** (2)
+1. **Who reads or uses it, and what for**
+2. **A small test before the big build**, or a check on the claim everything rests on
+3. **A finished thing it should look like**
+4. **Where to start, when to stop, what it may spend**
+5. **What shape it takes and where it lives**
 
 For each, in this order:
 
